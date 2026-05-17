@@ -1,0 +1,84 @@
+{
+  "datacenter": "dc1",
+  "data_dir": "/consul/data",
+  "log_level": "INFO",
+  "node_name": "consul-server",
+  "server": true,
+  "bootstrap_expect": 1,
+  "ui_config": {
+    "enabled": true
+  },
+  "addresses": {
+    "http": "0.0.0.0"
+  },
+  "ports": {
+    "http": 8500,
+    "dns": 8600,
+    "grpc": 8502
+  },
+  "connect": {
+    "enabled": true
+  },
+  "services": [
+    {
+      "name": "user-service",
+      "port": 3001,
+      "address": "user-service",
+      "check": {
+        "http": "http://user-service:3001/health",
+        "interval": "10s",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "product-service",
+      "port": 3002,
+      "address": "product-service",
+      "check": {
+        "http": "http://product-service:3002/health",
+        "interval": "10s",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "cart-service",
+      "port": 3003,
+      "address": "cart-service",
+      "check": {
+        "http": "http://cart-service:3003/health",
+        "interval": "10s",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "order-service",
+      "port": 3004,
+      "address": "order-service",
+      "check": {
+        "http": "http://order-service:3004/health",
+        "interval": "10s",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "payment-service",
+      "port": 3005,
+      "address": "payment-service",
+      "check": {
+        "http": "http://payment-service:3005/health",
+        "interval": "10s",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "notification-service",
+      "port": 3006,
+      "address": "notification-service",
+      "check": {
+        "http": "http://notification-service:3006/health",
+        "interval": "10s",
+        "timeout": "5s"
+      }
+    }
+  ]
+}
